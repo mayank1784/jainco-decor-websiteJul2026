@@ -1,4 +1,4 @@
-import { createClient } from "next-sanity";
+import { createClient } from "@sanity/client";
 import { apiVersion, dataset, projectId } from "./env";
 
 // Optional server-side read token. Needed only if the dataset is PRIVATE.

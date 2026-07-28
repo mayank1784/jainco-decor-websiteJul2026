@@ -1,4 +1,10 @@
-import { groq } from "next-sanity";
+// Lightweight GROQ tag — keeps the `groq`...`` syntax with no next-sanity dependency.
+// (A GROQ query is just a string; this tag only concatenates.)
+const groq = (strings: TemplateStringsArray, ...values: unknown[]) =>
+  strings.reduce(
+    (out, s, i) => out + s + (i < values.length ? String(values[i]) : ""),
+    ""
+  );
 
 const CARD = `_id, title, "slug": slug.current, mainImage, lowerPrice, upperPrice, origin`;
 
