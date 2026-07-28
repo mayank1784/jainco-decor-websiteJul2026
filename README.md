@@ -29,9 +29,15 @@ Rationale and comparisons: see `../jainco-website/docs/current-state/08-tech-sta
    npm install
    npm run dev
    ```
-4. Open:
-   - Site: http://localhost:3000
-   - **Admin (Studio):** http://localhost:3000/studio
+4. Open the site: http://localhost:3000
+
+## Content editing (Sanity Studio)
+
+Studio runs **standalone** — it is deliberately **not** embedded in the site, so the
+deployed Cloudflare Worker stays under the size limit. Same schema (`src/sanity/schemaTypes`), same data.
+
+- **Local editing:** `npx sanity dev` → http://localhost:3333
+- **Hosted (free):** `npx sanity deploy` → https://jainco-decor.sanity.studio
 
 ## Environment variables & secrets
 

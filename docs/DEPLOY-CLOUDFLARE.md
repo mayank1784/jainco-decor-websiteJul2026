@@ -85,6 +85,19 @@ Follow `docs/PWA-AND-PLAY-STORE.md`. Remember to update `public/.well-known/asse
 
 ---
 
+## Sanity Studio is deployed separately
+
+The admin (Studio) is **not** bundled into the site Worker — embedding it blew past
+Cloudflare's 3 MiB free Worker limit. Deploy it on its own (Sanity hosts it free):
+
+```bash
+npx sanity deploy        # → https://jainco-decor.sanity.studio (first run asks for a hostname)
+# local editing: npx sanity dev  → http://localhost:3333
+```
+
+Both read/write the same `production` dataset. Nothing else to configure — Sanity
+allows its own `*.sanity.studio` origin automatically.
+
 ## Environment variable matrix
 
 | Variable | Where | Secret? |

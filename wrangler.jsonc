@@ -1,37 +1,45 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
-  "name": "jainco-decor",
-  "compatibility_date": "2025-03-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "jainco-decor"
-    }
-  ],
-  // ISR / Next cache lives in R2. Create the bucket first (see docs/DEPLOY-CLOUDFLARE.md):
-  //   npx wrangler r2 bucket create jainco-decor-cache
-  "r2_buckets": [
-    {
-      "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "jainco-decor-cache"
-    }
-  ],
-  // Enables next/image optimization at the edge via Cloudflare Images.
-  "images": {
-    "binding": "IMAGES"
-  },
-  // Public build-time vars. Secrets (SANITY_API_READ_TOKEN, SANITY_REVALIDATE_SECRET)
-  // are set separately with `wrangler secret put` — never here.
-  "vars": {
-    "NEXT_PUBLIC_SANITY_PROJECT_ID": "xukg3fl1",
-    "NEXT_PUBLIC_SANITY_DATASET": "production",
-    "NEXT_PUBLIC_SANITY_API_VERSION": "2024-10-01",
-    "NEXT_PUBLIC_SITE_URL": "https://jaincodecor.com"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "jainco-decor",
+	"compatibility_date": "2025-03-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "jainco-decor"
+		}
+	],
+	// ISR / Next cache lives in R2. Create the bucket first (see docs/DEPLOY-CLOUDFLARE.md):
+	//   npx wrangler r2 bucket create jainco-decor-cache
+	"r2_buckets": [
+		{
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "jainco-decor-cache"
+		},
+		{
+			"bucket_name": "jainco-decor-cache",
+			"binding": "jainco_decor_cache",
+			"remote": true
+		}
+	],
+	// Enables next/image optimization at the edge via Cloudflare Images.
+	"images": {
+		"binding": "IMAGES"
+	},
+	// Public build-time vars. Secrets (SANITY_API_READ_TOKEN, SANITY_REVALIDATE_SECRET)
+	// are set separately with `wrangler secret put` — never here.
+	"vars": {
+		"NEXT_PUBLIC_SANITY_PROJECT_ID": "xukg3fl1",
+		"NEXT_PUBLIC_SANITY_DATASET": "production",
+		"NEXT_PUBLIC_SANITY_API_VERSION": "2024-10-01",
+		"NEXT_PUBLIC_SITE_URL": "https://jaincodecor.com"
+	}
 }
