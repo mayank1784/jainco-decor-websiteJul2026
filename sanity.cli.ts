@@ -10,5 +10,7 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 
 export default defineCliConfig({
   api: { projectId, dataset },
-  autoUpdates: true,
+  // Keep the hosted Studio pinned to the version we build (Sanity v3), instead of
+  // auto-chasing the latest runtime (which forces a messy v4 upgrade + esbuild clash).
+  autoUpdates: false,
 });
