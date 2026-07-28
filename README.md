@@ -33,6 +33,23 @@ Rationale and comparisons: see `../jainco-website/docs/current-state/08-tech-sta
    - Site: http://localhost:3000
    - **Admin (Studio):** http://localhost:3000/studio
 
+## Environment variables & secrets
+
+**Golden rule:** `.env.local.example` is a committed template and must contain **only empty placeholders**. Real values live in `.env.local` (git-ignored) locally, and as **Cloudflare secrets** in production. Never paste a real token into `.env.local.example`.
+
+| Variable | Secret? | Local (`.env.local`) | Production |
+|---|---|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` / `_DATASET` / `_API_VERSION` | no | ✓ | `wrangler.jsonc → vars` |
+| `NEXT_PUBLIC_SITE_URL` | no | ✓ | `wrangler.jsonc → vars` |
+| `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_META_PIXEL_ID` | no | optional | `wrangler.jsonc → vars` |
+| `SANITY_API_READ_TOKEN` | **yes** | ✓ (dataset is auth-only) | `wrangler secret put` |
+| `SANITY_REVALIDATE_SECRET` | **yes** | ✓ | `wrangler secret put` |
+| `SANITY_API_WRITE_TOKEN` | **yes** | only when running `migrate`/`publish` | not needed at runtime |
+
+- Create tokens at **sanity.io/manage → API → Tokens** (Viewer for read, Editor for migration writes).
+- If a token ever lands in a committed/shared file, **rotate it** — delete it in Manage and issue a new one.
+- Files that must never be committed (already in `.gitignore`): `.env.local`, `.dev.vars`, `firestore-backup.json` (customer PII).
+
 ## Project structure
 
 ```
